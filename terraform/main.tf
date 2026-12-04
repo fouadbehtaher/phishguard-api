@@ -7,6 +7,10 @@ terraform {
 }
 provider "aws" { region = var.region }
 variable "region" { default = "us-east-1" }
+variable "reserved_concurrency" {
+  description = "Reserved concurrency for the function. Use -1 for none (new accounts have a low account limit and reject reservations)."
+  default     = -1
+}
 variable "api_token" {
   description = "Shared secret expected in the X-Api-Token header"
   sensitive   = true
@@ -35,7 +39,7 @@ resource "aws_lambda_function" "fn" {
   source_code_hash               = data.archive_file.zip.output_base64sha256
   timeout                        = 5
   memory_size                    = 128
-  reserved_concurrent_executions = 5
+  reserved_concurrent_executions = var.reserved_concurrency
   environment {
     variables = { API_TOKEN = var.api_token }
   }

@@ -1,0 +1,128 @@
+# terraform apply (retry after fix) - Fri Dec  4 18:05:14 UTC 2026
+data.archive_file.zip: Reading...
+data.archive_file.zip: Read complete after 0s [id=44246c00eec01f20e766275806bc335e39dd78c2]
+aws_iam_role.fn: Refreshing state... [id=phishguard-lambda]
+aws_apigatewayv2_api.api: Refreshing state... [id=2inevr3uh2]
+aws_apigatewayv2_stage.default: Refreshing state... [id=$default]
+aws_iam_role_policy_attachment.logs: Refreshing state... [id=phishguard-lambda-20261204180448862300000001]
+aws_lambda_function.fn: Refreshing state... [id=phishguard-api]
+
+Note: Objects have changed outside of Terraform
+
+Terraform detected the following changes made outside of Terraform since the
+last "terraform apply" which may have affected this plan:
+
+  # aws_lambda_function.fn has changed
+  ~ resource "aws_lambda_function" "fn" {
+        id                             = "phishguard-api"
+      + invoke_arn                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:886571876000:function:phishguard-api/invocations"
+        # (12 unchanged attributes hidden)
+
+        # (1 unchanged block hidden)
+    }
+
+
+Unless you have made equivalent changes to your configuration, or ignored the
+relevant attributes using ignore_changes, the following plan may include
+actions to undo or respond to these changes.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+-/+ destroy and then create replacement
+
+Terraform will perform the following actions:
+
+  # aws_apigatewayv2_integration.fn will be created
+  + resource "aws_apigatewayv2_integration" "fn" {
+      + api_id                                    = "2inevr3uh2"
+      + connection_type                           = "INTERNET"
+      + id                                        = (known after apply)
+      + integration_response_selection_expression = (known after apply)
+      + integration_type                          = "AWS_PROXY"
+      + integration_uri                           = (known after apply)
+      + payload_format_version                    = "2.0"
+      + timeout_milliseconds                      = (known after apply)
+    }
+
+  # aws_apigatewayv2_route.scan will be created
+  + resource "aws_apigatewayv2_route" "scan" {
+      + api_id             = "2inevr3uh2"
+      + api_key_required   = false
+      + authorization_type = "NONE"
+      + id                 = (known after apply)
+      + route_key          = "POST /scan"
+      + target             = (known after apply)
+    }
+
+  # aws_lambda_function.fn is tainted, so must be replaced
+-/+ resource "aws_lambda_function" "fn" {
+      ~ architectures                  = [
+          - "x86_64",
+        ] -> (known after apply)
+      ~ arn                            = "arn:aws:lambda:us-east-1:886571876000:function:phishguard-api" -> (known after apply)
+      ~ code_sha256                    = "4tXsDbCTH2oazb4eMDI7RUsmUAxURycS2dw30DE0gKE=" -> (known after apply)
+      ~ id                             = "phishguard-api" -> (known after apply)
+      ~ invoke_arn                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:886571876000:function:phishguard-api/invocations" -> (known after apply)
+      ~ last_modified                  = "2026-12-04T18:04:57.578+0000" -> (known after apply)
+      - layers                         = [] -> null
+      ~ qualified_arn                  = "arn:aws:lambda:us-east-1:886571876000:function:phishguard-api:$LATEST" -> (known after apply)
+      ~ qualified_invoke_arn           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:886571876000:function:phishguard-api:$LATEST/invocations" -> (known after apply)
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      ~ source_code_size               = 2134 -> (known after apply)
+      - tags                           = {} -> null
+      ~ tags_all                       = {} -> (known after apply)
+      ~ version                        = "$LATEST" -> (known after apply)
+        # (16 unchanged attributes hidden)
+
+      ~ ephemeral_storage (known after apply)
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      ~ logging_config (known after apply)
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/phishguard-api" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      ~ tracing_config (known after apply)
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+
+        # (1 unchanged block hidden)
+    }
+
+  # aws_lambda_permission.apigw will be created
+  + resource "aws_lambda_permission" "apigw" {
+      + action              = "lambda:InvokeFunction"
+      + function_name       = "phishguard-api"
+      + id                  = (known after apply)
+      + principal           = "apigateway.amazonaws.com"
+      + source_arn          = "arn:aws:execute-api:us-east-1:886571876000:2inevr3uh2/*/*"
+      + statement_id        = "apigw"
+      + statement_id_prefix = (known after apply)
+    }
+
+Plan: 4 to add, 0 to change, 1 to destroy.
+aws_lambda_function.fn: Destroying... [id=phishguard-api]
+aws_lambda_function.fn: Destruction complete after 0s
+aws_lambda_function.fn: Creating...
+aws_lambda_function.fn: Creation complete after 6s [id=phishguard-api]
+aws_apigatewayv2_integration.fn: Creating...
+aws_lambda_permission.apigw: Creating...
+aws_lambda_permission.apigw: Creation complete after 1s [id=apigw]
+aws_apigatewayv2_integration.fn: Creation complete after 1s [id=ukivcgi]
+aws_apigatewayv2_route.scan: Creating...
+aws_apigatewayv2_route.scan: Creation complete after 0s [id=6z21l78]
+
+Apply complete! Resources: 4 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+scan_url = "https://2inevr3uh2.execute-api.us-east-1.amazonaws.com/scan"

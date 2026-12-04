@@ -1,0 +1,229 @@
+# terraform destroy - Fri Dec  4 18:05:45 UTC 2026
+data.archive_file.zip: Reading...
+data.archive_file.zip: Read complete after 0s [id=44246c00eec01f20e766275806bc335e39dd78c2]
+aws_iam_role.fn: Refreshing state... [id=phishguard-lambda]
+aws_apigatewayv2_api.api: Refreshing state... [id=2inevr3uh2]
+aws_apigatewayv2_stage.default: Refreshing state... [id=$default]
+aws_iam_role_policy_attachment.logs: Refreshing state... [id=phishguard-lambda-20261204180448862300000001]
+aws_lambda_function.fn: Refreshing state... [id=phishguard-api]
+aws_apigatewayv2_integration.fn: Refreshing state... [id=ukivcgi]
+aws_lambda_permission.apigw: Refreshing state... [id=apigw]
+aws_apigatewayv2_route.scan: Refreshing state... [id=6z21l78]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_apigatewayv2_api.api will be destroyed
+  - resource "aws_apigatewayv2_api" "api" {
+      - api_endpoint                 = "https://2inevr3uh2.execute-api.us-east-1.amazonaws.com" -> null
+      - api_key_selection_expression = "$request.header.x-api-key" -> null
+      - arn                          = "arn:aws:apigateway:us-east-1::/apis/2inevr3uh2" -> null
+      - disable_execute_api_endpoint = false -> null
+      - execution_arn                = "arn:aws:execute-api:us-east-1:886571876000:2inevr3uh2" -> null
+      - id                           = "2inevr3uh2" -> null
+      - ip_address_type              = "ipv4" -> null
+      - name                         = "phishguard" -> null
+      - protocol_type                = "HTTP" -> null
+      - route_selection_expression   = "$request.method $request.path" -> null
+      - tags                         = {} -> null
+      - tags_all                     = {} -> null
+        # (2 unchanged attributes hidden)
+
+      - cors_configuration {
+          - allow_credentials = false -> null
+          - allow_headers     = [
+              - "content-type",
+              - "x-api-token",
+            ] -> null
+          - allow_methods     = [
+              - "OPTIONS",
+              - "POST",
+            ] -> null
+          - allow_origins     = [
+              - "*",
+            ] -> null
+          - expose_headers    = [] -> null
+          - max_age           = 0 -> null
+        }
+    }
+
+  # aws_apigatewayv2_integration.fn will be destroyed
+  - resource "aws_apigatewayv2_integration" "fn" {
+      - api_id                                    = "2inevr3uh2" -> null
+      - connection_type                           = "INTERNET" -> null
+      - id                                        = "ukivcgi" -> null
+      - integration_method                        = "POST" -> null
+      - integration_type                          = "AWS_PROXY" -> null
+      - integration_uri                           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:886571876000:function:phishguard-api/invocations" -> null
+      - payload_format_version                    = "2.0" -> null
+      - request_parameters                        = {} -> null
+      - request_templates                         = {} -> null
+      - timeout_milliseconds                      = 30000 -> null
+        # (8 unchanged attributes hidden)
+    }
+
+  # aws_apigatewayv2_route.scan will be destroyed
+  - resource "aws_apigatewayv2_route" "scan" {
+      - api_id                              = "2inevr3uh2" -> null
+      - api_key_required                    = false -> null
+      - authorization_scopes                = [] -> null
+      - authorization_type                  = "NONE" -> null
+      - id                                  = "6z21l78" -> null
+      - request_models                      = {} -> null
+      - route_key                           = "POST /scan" -> null
+      - target                              = "integrations/ukivcgi" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_apigatewayv2_stage.default will be destroyed
+  - resource "aws_apigatewayv2_stage" "default" {
+      - api_id                = "2inevr3uh2" -> null
+      - arn                   = "arn:aws:apigateway:us-east-1::/apis/2inevr3uh2/stages/$default" -> null
+      - auto_deploy           = true -> null
+      - deployment_id         = "bzgmt5" -> null
+      - execution_arn         = "arn:aws:execute-api:us-east-1:886571876000:2inevr3uh2/$default" -> null
+      - id                    = "$default" -> null
+      - invoke_url            = "https://2inevr3uh2.execute-api.us-east-1.amazonaws.com/" -> null
+      - name                  = "$default" -> null
+      - stage_variables       = {} -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+        # (2 unchanged attributes hidden)
+
+      - default_route_settings {
+          - data_trace_enabled       = false -> null
+          - detailed_metrics_enabled = false -> null
+          - throttling_burst_limit   = 10 -> null
+          - throttling_rate_limit    = 5 -> null
+            # (1 unchanged attribute hidden)
+        }
+    }
+
+  # aws_iam_role.fn will be destroyed
+  - resource "aws_iam_role" "fn" {
+      - arn                   = "arn:aws:iam::886571876000:role/phishguard-lambda" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "lambda.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-12-04T18:04:48Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "phishguard-lambda" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "phishguard-lambda" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {} -> null
+      - unique_id             = "AROA4426NH2QN2LCU2DB3" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy_attachment.logs will be destroyed
+  - resource "aws_iam_role_policy_attachment" "logs" {
+      - id         = "phishguard-lambda-20261204180448862300000001" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole" -> null
+      - role       = "phishguard-lambda" -> null
+    }
+
+  # aws_lambda_function.fn will be destroyed
+  - resource "aws_lambda_function" "fn" {
+      - architectures                  = [
+          - "x86_64",
+        ] -> null
+      - arn                            = "arn:aws:lambda:us-east-1:886571876000:function:phishguard-api" -> null
+      - code_sha256                    = "4tXsDbCTH2oazb4eMDI7RUsmUAxURycS2dw30DE0gKE=" -> null
+      - filename                       = "./phishguard.zip" -> null
+      - function_name                  = "phishguard-api" -> null
+      - handler                        = "phishguard.handler" -> null
+      - id                             = "phishguard-api" -> null
+      - invoke_arn                     = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:886571876000:function:phishguard-api/invocations" -> null
+      - last_modified                  = "2026-12-04T18:05:20.459+0000" -> null
+      - layers                         = [] -> null
+      - memory_size                    = 128 -> null
+      - package_type                   = "Zip" -> null
+      - publish                        = false -> null
+      - qualified_arn                  = "arn:aws:lambda:us-east-1:886571876000:function:phishguard-api:$LATEST" -> null
+      - qualified_invoke_arn           = "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:886571876000:function:phishguard-api:$LATEST/invocations" -> null
+      - reserved_concurrent_executions = -1 -> null
+      - role                           = "arn:aws:iam::886571876000:role/phishguard-lambda" -> null
+      - runtime                        = "python3.12" -> null
+      - skip_destroy                   = false -> null
+      - source_code_hash               = "4tXsDbCTH2oazb4eMDI7RUsmUAxURycS2dw30DE0gKE=" -> null
+      - source_code_size               = 2134 -> null
+      - tags                           = {} -> null
+      - tags_all                       = {} -> null
+      - timeout                        = 5 -> null
+      - version                        = "$LATEST" -> null
+        # (6 unchanged attributes hidden)
+
+      - environment {
+          - variables = {
+              - "API_TOKEN" = (sensitive value)
+            } -> null
+        }
+
+      - ephemeral_storage {
+          - size = 512 -> null
+        }
+
+      - logging_config {
+          - log_format            = "Text" -> null
+          - log_group             = "/aws/lambda/phishguard-api" -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - tracing_config {
+          - mode = "PassThrough" -> null
+        }
+    }
+
+  # aws_lambda_permission.apigw will be destroyed
+  - resource "aws_lambda_permission" "apigw" {
+      - action              = "lambda:InvokeFunction" -> null
+      - function_name       = "phishguard-api" -> null
+      - id                  = "apigw" -> null
+      - principal           = "apigateway.amazonaws.com" -> null
+      - source_arn          = "arn:aws:execute-api:us-east-1:886571876000:2inevr3uh2/*/*" -> null
+      - statement_id        = "apigw" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 8 to destroy.
+
+Changes to Outputs:
+  - scan_url = "https://2inevr3uh2.execute-api.us-east-1.amazonaws.com/scan" -> null
+aws_lambda_permission.apigw: Destroying... [id=apigw]
+aws_apigatewayv2_route.scan: Destroying... [id=6z21l78]
+aws_apigatewayv2_stage.default: Destroying... [id=$default]
+aws_iam_role_policy_attachment.logs: Destroying... [id=phishguard-lambda-20261204180448862300000001]
+aws_apigatewayv2_route.scan: Destruction complete after 0s
+aws_apigatewayv2_integration.fn: Destroying... [id=ukivcgi]
+aws_lambda_permission.apigw: Destruction complete after 0s
+aws_iam_role_policy_attachment.logs: Destruction complete after 0s
+aws_apigatewayv2_stage.default: Destruction complete after 0s
+aws_apigatewayv2_integration.fn: Destruction complete after 0s
+aws_lambda_function.fn: Destroying... [id=phishguard-api]
+aws_apigatewayv2_api.api: Destroying... [id=2inevr3uh2]
+aws_lambda_function.fn: Destruction complete after 0s
+aws_iam_role.fn: Destroying... [id=phishguard-lambda]
+aws_apigatewayv2_api.api: Destruction complete after 1s
+aws_iam_role.fn: Destruction complete after 1s
+
+Destroy complete! Resources: 8 destroyed.
+log group deleted

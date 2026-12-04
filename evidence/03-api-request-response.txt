@@ -1,0 +1,27 @@
+# Fri Dec  4 18:05:38 UTC 2026 POST https://2inevr3uh2.execute-api.us-east-1.amazonaws.com/scan  (token redacted)
+## request body
+{"urls":["https://paypal.account-verify.top/signin","https://github.com","http://192.168.4.4/login@bank.xyz"]}
+## response
+HTTP/2 200 
+date: Fri, 04 Dec 2026 18:05:38 GMT
+content-type: application/json
+content-length: 656
+apigw-requestid: H30WBgVCIAMEPVw=
+
+{"results": [{"url": "https://paypal.account-verify.top/signin", "host": "paypal.account-verify.top", "score": 64, "label": "phishing_likely", "reasons": ["top-level domain .top is frequently abused", "brand name 'paypal' used on a domain that is not the brand's own", "sensitive keywords: signin, verify, account", "random-looking domain name"]}, {"url": "https://github.com", "host": "github.com", "score": 0, "label": "low_risk", "reasons": ["no heuristic fired"]}, {"url": "http://192.168.4.4/login@bank.xyz", "host": "192.168.4.4", "score": 45, "label": "suspicious", "reasons": ["host is a raw IP address", "no HTTPS", "sensitive keywords: login"]}]}
+## negative test: wrong token
+HTTP/2 401 
+date: Fri, 04 Dec 2026 18:05:39 GMT
+content-type: application/json
+content-length: 25
+apigw-requestid: H30WEhbqoAMEZEQ=
+
+{"error": "unauthorized"}
+## negative test: 21 urls
+HTTP/2 400 
+date: Fri, 04 Dec 2026 18:05:39 GMT
+content-type: application/json
+content-length: 91
+apigw-requestid: H30WHjTRoAMEPRg=
+
+{"error": "send {\"url\": \"...\"} or {\"urls\": [up to 20 strings, max 2048 chars each]}"}
