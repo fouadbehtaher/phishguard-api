@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"PhishGuard","version":"0.1.0","permissions":["webNavigation"],"host_permissions":["https://*.execute-api.us-east-1.amazonaws.com/*","http://*/*","https://*/*"],"background":{"service_worker":"background.js"},"action":{}}
